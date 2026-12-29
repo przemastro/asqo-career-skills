@@ -1,0 +1,15 @@
+{
+  "known": [
+    "Playwright"
+  ],
+  "offers": [
+    [
+      "Playwright",
+      "Appium"
+    ],
+    [
+      "Appium",
+      "CI"
+    ]
+  ]
+}

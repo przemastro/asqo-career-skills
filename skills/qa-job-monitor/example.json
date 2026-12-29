@@ -1,0 +1,18 @@
+{
+  "before": {
+    "date": "2026-01-05",
+    "filter": "QA PL",
+    "ids": [
+      "A"
+    ]
+  },
+  "after": {
+    "date": "2026-01-12",
+    "filter": "QA PL",
+    "ids": [
+      "A",
+      "B",
+      "B"
+    ]
+  }
+}

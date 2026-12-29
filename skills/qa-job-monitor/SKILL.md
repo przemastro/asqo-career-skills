@@ -1,17 +1,17 @@
 # qa-job-monitor
 
-## Wejście
+## Input
 
-Zestawienia ofert QA z tym samym filtrem.
+QA job listings collected with the same filters for each period.
 
-## Zadanie
+## Task
 
-Usuń duplikaty i sprawdź porównywalność okresów.
+Remove duplicate listings and check that the periods are comparable.
 
-## Wynik
+## Output
 
-Liczba ofert i trend z zakresem dat.
+Report the number of listings, the trend and the date range.
 
-## Ograniczenia
+## Constraints
 
-Tylko przekazane dane. Bez działań zewnętrznych. Oznacz braki i nie uzupełniaj ich domysłami.
+Use only the supplied data. Take no external actions. Flag missing information and do not fill gaps with guesses.

@@ -1,17 +1,17 @@
 # skill-gap-review
 
-## Wejście
+## Input
 
-Lista kompetencji i wymagania ofert.
+A list of skills and the requirements from job listings.
 
-## Zadanie
+## Task
 
-Porównaj wymagania z potwierdzonymi umiejętnościami.
+Compare the requirements with the skills the user has demonstrated.
 
-## Wynik
+## Output
 
-Trzy priorytety rozwoju i propozycje ćwiczeń.
+Identify three development priorities and suggest practice exercises.
 
-## Ograniczenia
+## Constraints
 
-Tylko przekazane dane. Bez działań zewnętrznych. Oznacz braki i nie uzupełniaj ich domysłami.
+Use only the supplied data. Take no external actions. Flag missing information and do not fill gaps with guesses.

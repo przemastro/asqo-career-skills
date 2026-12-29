@@ -1,9 +1,5 @@
-# Career Assistant · Do zrobienia
+# Career Assistant
 
-- [ ] **`qa-job-fetcher` — pobieranie ofert QA i IT przez API**
-
-  Wybierz źródło z udokumentowanym API. Pobierz wszystkie strony wyników dla ustalonych filtrów rynku, usuń duplikaty i zapisz lokalnie zestawienie z datą, źródłem i filtrami. Oznacz niepełne pobranie, żeby awaria API nie wyglądała jak spadek liczby ofert.
-
-  Zachowaj identyfikator, link, stanowisko, poziom doświadczenia, wymagania, tryb pracy oraz dostępne widełki z walutą, okresem rozliczenia i formą umowy. Brakujące wartości oznacz jako nieznane.
-
-  **Kryterium odbioru** — dwa porównywalne zestawienia można przekazać do [qa-job-monitor](skills/qa-job-monitor/SKILL.md). Pełna pula służy analizie trendów wynagrodzeń i wymagań. Dopasowanie ofert do profilu z CV odbywa się osobno, lokalnie. Dane z CV nie trafiają do API ofert.
+- [x] Add an isolated QA listing filter and deduplicator, a local keyword matcher and a comparable-sample trend report.
+- [ ] Verify authorized API coverage for the target market. Retain the source, collection date, filters, job URL, role, seniority, work mode and comparable salary details. Detect partial downloads before interpreting counts. A bounded remote-job sample does not represent the whole market.
+- [ ] Compare complete snapshots using the same scope. Never send CV details to a job provider. Missing data must remain unknown.

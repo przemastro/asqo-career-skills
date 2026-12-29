@@ -1,29 +1,16 @@
 ---
 name: qa-job-monitor
 version: 0.1.0
-description: Unikalne identyfikatory ofert QA w dwóch zestawieniach
+description: Count distinct QA listings across two samples
 ---
-# qa-job-monitor
 
-## Wejście
+# Count distinct QA listings across two samples
 
-Zestawienia ofert QA z tym samym filtrem.
+Provide two dated samples with the same filter. Use opaque public job IDs. This pilot counts each ID once per sample, reports the change and rejects mismatched filters or dates in the wrong order.
 
-## Zadanie
+## Local pilot
 
-Usuń duplikaty i sprawdź porównywalność okresów.
-
-## Wynik
-
-Liczba ofert i trend z zakresem dat.
-
-## Ograniczenia
-
-Tylko przekazane dane. Bez działań zewnętrznych. Oznacz braki i nie uzupełniaj ich domysłami.
-
-## Pilot lokalny 0.1.0
-
-Unikalne identyfikatory ofert QA w dwóch zestawieniach. Wejściem jest obiekt JSON według przykładu. Wynikiem jest tekst do przeglądu. Brak połączeń z siecią, zapisu i dostępu do urządzeń. Podawaj wyłącznie zanonimizowane dane. Daty w formacie RRRR-MM-DD.
+Pass an anonymized JSON object and review the returned text. This pilot has no network, storage or device access. Use ISO dates in YYYY-MM-DD format.
 
 ```json
 {
@@ -46,6 +33,4 @@ Unikalne identyfikatory ofert QA w dwóch zestawieniach. Wejściem jest obiekt J
 }
 ```
 
-Test z katalogu skilla — `node --test skill.test.mjs`.
-
-Z katalogu repozytorium uruchom przykład poleceniem `node pilot.mjs qa-job-monitor`. Własne dane przekaż jako ostatni argument, np. `node pilot.mjs qa-job-monitor dane.json`. Uruchamiaj wyłącznie sprawdzony kod z tej gałęzi.
+From the repository root, run `node pilot.mjs qa-job-monitor` with the example or append the path to a sanitized JSON file. Run `node --test skill.test.mjs` from the skill directory.

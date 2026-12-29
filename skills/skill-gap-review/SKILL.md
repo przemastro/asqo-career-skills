@@ -1,29 +1,16 @@
 ---
 name: skill-gap-review
 version: 0.1.0
-description: Do trzech najczęstszych braków w wymaganiach ofert
+description: Identify up to three requirements to confirm
 ---
-# skill-gap-review
 
-## Wejście
+# Identify up to three requirements to confirm
 
-Lista kompetencji i wymagania ofert.
+Supply skill names and lists of job requirements. The pilot counts each skill once per offer and compares names without regard to case. A missing name is a prompt for verification, not a conclusion about ability. Each of the top three items includes an exercise.
 
-## Zadanie
+## Local pilot
 
-Porównaj wymagania z potwierdzonymi umiejętnościami.
-
-## Wynik
-
-Trzy priorytety rozwoju i propozycje ćwiczeń.
-
-## Ograniczenia
-
-Tylko przekazane dane. Bez działań zewnętrznych. Oznacz braki i nie uzupełniaj ich domysłami.
-
-## Pilot lokalny 0.1.0
-
-Do trzech najczęstszych braków w wymaganiach ofert. Wejściem jest obiekt JSON według przykładu. Wynikiem jest tekst do przeglądu. Brak połączeń z siecią, zapisu i dostępu do urządzeń. Podawaj wyłącznie zanonimizowane dane. Daty w formacie RRRR-MM-DD.
+Pass an anonymized JSON object and review the returned text. This pilot has no network, storage or device access. Use ISO dates in YYYY-MM-DD format.
 
 ```json
 {
@@ -43,6 +30,4 @@ Do trzech najczęstszych braków w wymaganiach ofert. Wejściem jest obiekt JSON
 }
 ```
 
-Test z katalogu skilla — `node --test skill.test.mjs`.
-
-Z katalogu repozytorium uruchom przykład poleceniem `node pilot.mjs skill-gap-review`. Własne dane przekaż jako ostatni argument, np. `node pilot.mjs skill-gap-review dane.json`. Uruchamiaj wyłącznie sprawdzony kod z tej gałęzi.
+From the repository root, run `node pilot.mjs skill-gap-review` with the example or append the path to a sanitized JSON file. Run `node --test skill.test.mjs` from the skill directory.

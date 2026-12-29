@@ -1,0 +1,37 @@
+{
+  "jobs": [
+    {
+      "id": "A",
+      "title": "Senior QA",
+      "company": "Company A",
+      "url": "https://example.org/jobs/a",
+      "skills": [
+        "SQL",
+        "Playwright"
+      ],
+      "min": 15000,
+      "max": 19000,
+      "currency": "PLN",
+      "period": "month",
+      "contract": "employment"
+    },
+    {
+      "id": "B",
+      "title": "QA Automation",
+      "company": "Company B",
+      "url": "https://example.org/jobs/b",
+      "skills": [
+        "Playwright",
+        "Java"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Tester"
+    }
+  ],
+  "known": [
+    "SQL",
+    "playwright"
+  ]
+}

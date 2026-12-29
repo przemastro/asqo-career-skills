@@ -1,5 +1,5 @@
 async function run(input){
- function check(ok){if(!ok)throw Error('Sprawdź dane wejściowe według example.json')}
+ function check(ok){if(!ok)throw Error('Check the input against example.json')}
  function str(v){check(typeof v==='string'&&v.trim()&&v.length<=500&&!/[\r\n]/.test(v));return v.trim()}
  function num(v){check(Number.isFinite(v)&&v>=0&&v<=1e12);return v}
  function list(v){check(Array.isArray(v)&&v.length>0&&v.length<=1000);return v}
@@ -11,7 +11,7 @@ async function run(input){
  check(date(a.date)<date(b.date)&&str(a.filter)===str(b.filter))
  const count=x=>{check(Array.isArray(x.ids));return new Set(x.ids.map(str)).size}
  const n=count(a),m=count(b)
- return a.date+' – '+b.date+' · '+a.filter+' · '+n+' → '+m+' · zmiana '+(m-n)
+ return a.date+' – '+b.date+' · '+a.filter+' · '+n+' → '+m+' · change '+(m-n)
 }
  const out=compute(input)
  check(typeof out==='string'&&out.length>0&&out.length<=60000)

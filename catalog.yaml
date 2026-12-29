@@ -1,0 +1,11 @@
+catalog_version: 1
+repository: przemastro/asqo-career-skills
+skills:
+  - id: qa-job-monitor
+    version: 0.1.0
+    maturity: DRAFT
+    path: skills/qa-job-monitor/SKILL.md
+  - id: skill-gap-review
+    version: 0.1.0
+    maturity: DRAFT
+    path: skills/skill-gap-review/SKILL.md

@@ -71,7 +71,15 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
     notes.push(latest.date+' · Udział QA w IT: Just Join IT '+pct(jj.share).replace('+','')+
       ', Pracuj.pl '+pct(pracuj.share).replace('+','')+'. Różnica (JJ − Pracuj) '+pp(jj.share-pracuj.share))
     const missing=[]
-    for (const days of [7,30,90,365]) {
+    const weeks=common.filter(r=>(Date.parse(latest.date)-Date.parse(r.date))%(7*86400000)===0 && Date.parse(latest.date)-Date.parse(r.date)<8*7*86400000)
+    if(weeks.length===8){
+      for(const k of sources){
+        const avg=(start,m)=>weeks.slice(start,start+4).reduce((sum,r)=>sum+r[k][m],0)/4
+        const rate=m=>avg(0,m)?pct(100*(avg(4,m)/avg(0,m)-1)):'brak bazy'
+        notes.push((k==='jj'?'Just Join IT':'Pracuj.pl')+' · średnia z 4 ostatnich odczytów tygodniowych wobec 4 poprzednich ('+weeks[0].date+' → '+latest.date+'): IT '+rate('it')+', QA '+rate('qa')+', udział '+pp(avg(4,'share')-avg(0,'share')))
+      }
+    }
+    for (const days of [7,28,30,90,91,364,365]) {
       const then=new Date(Date.parse(latest.date)-days*86400000).toISOString().slice(0,10)
       const prior=common.find(s=>s.date===then)
       if (!prior) { missing.push(days); continue }
@@ -84,8 +92,8 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
         const signs=sources.map(k=>Math.sign(latest[k][m]-prior[k][m]))
         return signs[0]!==signs[1]?'różne kierunki':signs[0]===0?'bez zmian':signs[0]>0?'wzrost na obu':'spadek na obu'
       }
-      notes.push(days+' dni ('+then+' → '+latest.date+') · '+changes.join(' / ')+'. IT — '+direction('it')+', QA — '+direction('qa')+'.')
-      if (days===30) notes.push('Dla QA · '+(sources.every(k=>latest[k].share<prior[k].share)?
+      notes.push(days+' dni ('+(days%7===0?days/7+' tyg. · ':'')+then+' → '+latest.date+') · '+changes.join(' / ')+'. IT — '+direction('it')+', QA — '+direction('qa')+'.')
+      if (days===30 || (days===28 && !common.some(r=>Date.parse(latest.date)-Date.parse(r.date)===30*86400000))) notes.push('Dla QA · '+(sources.every(k=>latest[k].share<prior[k].share)?
         'Udział spadł na obu portalach. Sprawdź też liczbę ofert automatyzacji pasujących do Twoich kompetencji.':
         'Brak zgodnego spadku udziału QA. Oceniaj też oferty automatyzacji osobno.'))
     }

@@ -90,3 +90,12 @@ test('repeat, concurrent refresh and failed collection preserve history',async t
   assert.equal(called,false)
   assert.deepEqual(JSON.parse(await readFile(file)),sample())
 })
+test('weekly cadence, on-demand midweek and missing Monday',()=>{
+  const d=sample(), row=days=>({...d.samples[0],date:new Date(Date.parse('2026-12-28')-days*86400000).toISOString().slice(0,10)})
+  d.samples=[364,91,49,42,35,28,21,14,7,3,0].map(row)
+  const notes=analyse(d).notes.join(' ')
+  for(const days of [7,28,91,364])assert.ok(notes.includes(days+' dni ('))
+  assert.match(notes,/średnia z 4/)
+  d.samples.splice(4,1)
+  assert.doesNotMatch(analyse(d).notes.join(' '),/średnia z 4/)
+})

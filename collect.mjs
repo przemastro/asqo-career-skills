@@ -29,7 +29,7 @@ export async function collect(signal) {
       const page = await browser.newPage({locale:'pl-PL'})
       const response = await page.goto(url,{waitUntil:'domcontentloaded'})
       if(!response?.ok() || page.url().replace(/\/$/,'')!==url) throw Error('Unexpected page: '+k)
-      if(k==='pracuj' && !(await page.getByText('QA/Testing',{exact:false}).first().isVisible())) {
+      if(k==='pracuj' && !(await page.getByText(/QA\/Testing\s*\d/i).first().isVisible())) {
         await page.getByText('Specjalizacje',{exact:true}).first().click({timeout:8000})
       }
       await page.getByText(k==='jj'?/Testing\s*\d/i:/QA\/Testing\s*\d/i).first().waitFor({timeout:12000})

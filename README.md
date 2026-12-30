@@ -33,4 +33,4 @@ With Playwright and its Chromium installed, put your private career-history.json
 
     node career.mjs "Odpal mi AI Career Asystenta"
 
-The default run refreshes missing daily counters and writes ~/.asqo/career/Career-QA-IT.html. Without history it starts with the first complete pair. Explicit input/output paths remain offline unless --collect is supplied. Archive week slots never become invented calendar dates. 7/30/90/365-day changes use exact common dates. Repeated snapshots measure active listings, not new jobs. Do not compare distinct postings without verified IDs.
+The default run refreshes missing daily counters and writes ~/.asqo/career/Career-QA-IT.html. Without history it starts with the first complete pair. Explicit input/output paths remain offline unless --collect is supplied. Archive week slots never become invented calendar dates. 7/28/30/90/91/364/365-day changes use exact common dates. Repeated snapshots measure active listings, not new jobs. Do not compare distinct postings without verified IDs.

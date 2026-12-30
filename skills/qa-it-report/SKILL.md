@@ -16,7 +16,7 @@ Run `node pilot.mjs qa-it-report` for the synthetic example. Output is JSON text
 
 See the root README for offline rendering and the optional host collector.
 
-Compare exact paired dates at 7, 30, 90 and 365 days. Missing dates stay missing. Do not infer seasonal effects from one year. Archive averages weight only available readings.
+Compare exact paired dates at 7, 28, 30, 90, 91, 364 and 365 days. Missing dates stay missing. Do not infer seasonal effects from one year. Archive averages weight only available readings.
 
 ## Synthetic example
 

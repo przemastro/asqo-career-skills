@@ -14,7 +14,7 @@ Run `node --test` for the synthetic test suite. For JSON pilots use `node pilot.
 
 ## Career Assistant · QA and IT
 
-- [qa-it-report](skills/qa-it-report/SKILL.md) · 0.1.0
+- [qa-it-report](skills/qa-it-report/SKILL.md) · 0.2.0
 
 Run locally with Node 22+ from the repository root. Keep private data outside the checkout.
 
@@ -24,4 +24,13 @@ To collect both public counters on demand, install Playwright and its Chromium i
 
     node career.mjs "Wywołaj Career Assistanta" ~/history.json ~/report.html --collect
 
-Only use collection where permitted. One complete pair per Warsaw day. A failed parse or duplicate date aborts the update. Verify counters when page structure changes. The adapter sends no history to the portals. Without --collect it reads saved data offline. The command accepts a transcript argument. Voice capture, Hub approval and scheduling live outside this pilot.
+Only use collection where permitted. One complete pair per Warsaw day. A failed parse keeps the last report with a warning. A repeated date reuses its saved counters. Verify counters when page structure changes. The adapter sends no history to the portals. Without --collect it reads saved data offline. The command accepts a transcript argument. Voice capture, Hub approval and scheduling live outside this pilot.
+
+
+### One command
+
+With Playwright and its Chromium installed, put your private career-history.json in ~/.asqo/career/ and run:
+
+    node career.mjs "Odpal mi AI Career Asystenta"
+
+The default run refreshes missing daily counters and writes ~/.asqo/career/Career-QA-IT.html. Without history it starts with the first complete pair. Explicit input/output paths remain offline unless --collect is supplied. Archive week slots never become invented calendar dates. 7/30/90/365-day changes use exact common dates. Repeated snapshots measure active listings, not new jobs. Do not compare distinct postings without verified IDs.

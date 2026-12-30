@@ -1,6 +1,6 @@
 ---
 name: qa-it-report
-version: 0.1.0
+version: 0.2.0
 description: Compare QA and IT job counters across two portals on shared dates
 ---
 
@@ -15,3 +15,36 @@ Run `node pilot.mjs qa-it-report` for the synthetic example. Output is JSON text
 - Optional forecast holds explicit future Just Join scenarios {date,qa,unique} in chronological order. These projections never enter comparisons. The host drops expired scenarios on refresh. Keep a separate copy for backtesting.
 
 See the root README for offline rendering and the optional host collector.
+
+Compare exact paired dates at 7, 30, 90 and 365 days. Missing dates stay missing. Do not infer seasonal effects from one year. Archive averages weight only available readings.
+
+## Synthetic example
+
+```json
+{
+  "samples": [
+    {
+      "date": "2026-01-01",
+      "jj": {
+        "it": 2000,
+        "qa": 100
+      },
+      "pracuj": {
+        "it": 500,
+        "qa": 25
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "jj": {
+        "it": 2100,
+        "qa": 90
+      },
+      "pracuj": {
+        "it": 510,
+        "qa": 24
+      }
+    }
+  ]
+}
+```

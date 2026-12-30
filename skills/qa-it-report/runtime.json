@@ -1,6 +1,6 @@
 {
   "id": "qa-it-report",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "entry": "run.js",
   "runtime": "isolated-js-v1",
   "capabilities": [],

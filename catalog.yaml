@@ -42,7 +42,7 @@ skills:
     outputs: [text]
     path: skills/skill-gap-review/SKILL.md
   - id: qa-it-report
-    version: 0.1.0
+    version: 0.3.0
     maturity: PILOT
     mode: isolated-js-v1
     capabilities: []

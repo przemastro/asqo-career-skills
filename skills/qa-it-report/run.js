@@ -1,16 +1,16 @@
 async function run(input) { return analyseMarket(input) }
 function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
-  const sources = ['jj', 'pracuj']
+  const sources = ['jj']
   function check(ok) {
     if (!ok) throw Error('Invalid dates, filters or counts')
   }
   const count = x => Number.isSafeInteger(x) && x >= 0 && x <= 1e8
   const dateOK = x => typeof x === 'string' && /^\d{4}-\d\d-\d\d$/.test(x) &&
     Number.isFinite(Date.parse(x)) && new Date(x).toISOString().startsWith(x)
-  check(Array.isArray(samples) && samples.length && Array.isArray(archive) && Array.isArray(forecast))
+  check(Array.isArray(samples) && Array.isArray(archive) && (samples.length || archive.length) && Array.isArray(forecast))
   let last = ''
   const rows = samples.map(s => {
-    check(dateOK(s.date) && s.date > last && Object.keys(s).every(k=>['date','jj','pracuj'].includes(k)) && (s.jj || s.pracuj))
+    check(dateOK(s.date) && s.date > last && Object.keys(s).every(k=>['date','jj'].includes(k)) && s.jj)
     last = s.date
     const row = {date:last}
     for (const key of sources) {
@@ -27,7 +27,7 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
     }
     return row
   })
-  const common = rows.filter(r => r.jj && r.pracuj)
+  const common = rows
   const base = common.find(r => sources.every(k => r[k].qa > 0))
   for (const r of common) {
     if (!base || r.date < base.date) continue
@@ -36,22 +36,17 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
   }
   const notes = []
   const pct = x => (x > 0 ? '+' : '') + x.toFixed(2).replace('.',',') + '%'
-  if (common.length < 2) notes.push('Do porównania zmian potrzebne są dwa wspólne pomiary obu portali.')
+  if (common.length < 2) notes.push('Do porównania zmian potrzebne są dwa pomiary Just Join IT.')
   else {
     const [a,b] = common.slice(-2)
     notes.push('Zmiana od '+a.date+' do '+b.date+(last !== b.date ? ' · ostatni pomiar niepełny' : ''))
-    const signs = []
     for (const k of sources) {
       const change = m => 100*(b[k][m]-a[k][m])/a[k][m]
       const qa = change('qa'), it = change('it')
-      signs.push(Math.sign(b[k].qa-a[k].qa))
       const gap = !a[k].qa ? 'brak bazy QA' : Math.abs(qa-it)<0.005 ? 'podobne tempo' :
         'dynamika QA o '+Math.abs(qa-it).toFixed(2).replace('.',',')+' p.p. '+(qa<it?'niższa':'wyższa')
-      notes.push((k==='jj'?'Just Join IT':'Pracuj.pl')+' · QA '+(a[k].qa?pct(qa):'od zera')+' · IT '+pct(it)+' · '+gap)
+      notes.push('Just Join IT'+' · QA '+(a[k].qa?pct(qa):'od zera')+' · IT '+pct(it)+' · '+gap)
     }
-    notes.push(signs[0] !== signs[1] ? 'Portale pokazują różne kierunki zmian QA.' :
-      signs[0]===0 ? 'Liczba pozycji QA na obu portalach bez zmian.' :
-      'Na obu portalach liczba pozycji QA '+(signs[0]>0?'wzrosła.':'spadła.'))
   }
   let previous = ''
   if (uniqueRatio != null) check(Number.isFinite(uniqueRatio) && uniqueRatio>0 && uniqueRatio<=1)
@@ -67,16 +62,14 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
   const latest = common.at(-1)
   const pp = n => (n>0?'+':'')+n.toFixed(2).replace('.',',')+' p.p.'
   if (latest) {
-    const {jj,pracuj}=latest
-    notes.push(latest.date+' · Udział QA w IT: Just Join IT '+pct(jj.share).replace('+','')+
-      ', Pracuj.pl '+pct(pracuj.share).replace('+','')+'. Różnica (JJ − Pracuj) '+pp(jj.share-pracuj.share))
+    notes.push(latest.date+' · Udział QA w IT na Just Join IT '+pct(latest.jj.share).replace('+',''))
     const missing=[]
     const weeks=common.filter(r=>(Date.parse(latest.date)-Date.parse(r.date))%(7*86400000)===0 && Date.parse(latest.date)-Date.parse(r.date)<8*7*86400000)
     if(weeks.length===8){
       for(const k of sources){
         const avg=(start,m)=>weeks.slice(start,start+4).reduce((sum,r)=>sum+r[k][m],0)/4
         const rate=m=>avg(0,m)?pct(100*(avg(4,m)/avg(0,m)-1)):'brak bazy'
-        notes.push((k==='jj'?'Just Join IT':'Pracuj.pl')+' · średnia z 4 ostatnich odczytów tygodniowych wobec 4 poprzednich ('+weeks[0].date+' → '+latest.date+'): IT '+rate('it')+', QA '+rate('qa')+', udział '+pp(avg(4,'share')-avg(0,'share')))
+        notes.push('Just Join IT'+' · średnia z 4 ostatnich odczytów tygodniowych wobec 4 poprzednich ('+weeks[0].date+' → '+latest.date+'): IT '+rate('it')+', QA '+rate('qa')+', udział '+pp(avg(4,'share')-avg(0,'share')))
       }
     }
     for (const days of [7,28,30,90,91,364,365]) {
@@ -86,18 +79,11 @@ function analyseMarket({samples, archive = [], forecast = [], uniqueRatio}) {
       const changes=sources.map(k=>{
         const a=prior[k], b=latest[k]
         const rate=m=>a[m]?pct(100*(b[m]/a[m]-1)):'brak bazy'
-        return (k==='jj'?'Just Join IT':'Pracuj.pl')+' IT '+rate('it')+', QA '+rate('qa')+', udział '+pp(b.share-a.share)
+        return 'Just Join IT · IT '+rate('it')+', QA '+rate('qa')+', udział '+pp(b.share-a.share)
       })
-      const direction=m=>{
-        const signs=sources.map(k=>Math.sign(latest[k][m]-prior[k][m]))
-        return signs[0]!==signs[1]?'różne kierunki':signs[0]===0?'bez zmian':signs[0]>0?'wzrost na obu':'spadek na obu'
-      }
-      notes.push(days+' dni ('+(days%7===0?days/7+' tyg. · ':'')+then+' → '+latest.date+') · '+changes.join(' / ')+'. IT — '+direction('it')+', QA — '+direction('qa')+'.')
-      if (days===30 || (days===28 && !common.some(r=>Date.parse(latest.date)-Date.parse(r.date)===30*86400000))) notes.push('Dla QA · '+(sources.every(k=>latest[k].share<prior[k].share)?
-        'Udział spadł na obu portalach. Sprawdź też liczbę ofert automatyzacji pasujących do Twoich kompetencji.':
-        'Brak zgodnego spadku udziału QA. Oceniaj też oferty automatyzacji osobno.'))
+      notes.push(days+' dni ('+then+' → '+latest.date+') · '+changes[0])
     }
-    if(missing.length)notes.push('Brak wspólnej daty bazowej dla okresów (dni): '+missing.join(', ')+'.')
+    if(missing.length)notes.push('Brak daty bazowej dla okresów (dni): '+missing.join(', ')+'.')
   }
   if(history.length){
     const months=new Map()

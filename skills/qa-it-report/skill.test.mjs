@@ -7,25 +7,26 @@ import {render} from '../../report.mjs'
 const read = f=>readFileSync(new URL(f,import.meta.url),'utf8')
 const analyse = data=>JSON.parse(vm.runInNewContext(read('run.js')+';analyseMarket(data)',{data}))
 const sample = ()=>JSON.parse(read('example.json'))
-test('relative QA decline despite IT growth on both boards',()=>{
+test('relative QA decline despite IT growth',()=>{
   const r=analyse(sample())
   assert.equal(r.rows[1].jj.qaIndex,90)
-  assert.equal(r.rows[1].pracuj.itIndex,102)
-  assert.match(r.notes.join(' '),/15,00 p.p. niższa.*spadła/)
+  assert.equal(r.rows[1].jj.itIndex,105)
+  assert.match(r.notes.join(' '),/15,00 p.p. niższa/)
   assert.equal(render(r).match(/<svg/g).length,4)
 })
-test('unpaired dates never enter comparison',()=>{
-  const d=sample()
-  delete d.samples[1].jj
-  const r=analyse(d)
-  assert.equal(r.rows[1].pracuj.itIndex,undefined)
-  assert.match(r.notes[0],/dwa wspólne/)
+test('archive alone and invalid daily record',()=>{
+ const d=sample()
+ delete d.samples[1].jj
+ assert.throws(()=>analyse(d))
+ const r=analyse({samples:[],archive:[{week:'2026-01-1',qa:12}]})
+ assert.equal(r.history.length,1)
+ assert.equal(render(r).match(/<svg/g).length,1)
 })
 test('zero QA and mixed directions',()=>{
   const d=sample()
   d.samples[0].jj.qa=0
   const r=analyse(d)
-  assert.match(r.notes.join(' '),/od zera.*różne/)
+  assert.match(r.notes.join(' '),/od zera/)
   assert.doesNotMatch(render(r),/Infinity|NaN/)
 })
 test('exact id deduplication and separate modeled data',()=>{
@@ -50,9 +51,8 @@ test('reject invalid inputs',()=>{
   }
 })
 test('read only known counters and reject blocked pages',()=>{
-  assert.deepEqual(counters('jj','Jobs - 20 123 job offers Testing\n1 040 Python'),{it:20123,qa:1040})
-  assert.deepEqual(counters('pracuj','Oferty pracy w branży IT - 5 123 ofert pracy QA/Testing234 ofert'),{it:5123,qa:234})
-  assert.throws(()=>counters('pracuj','Access denied'))
+  assert.deepEqual(counters('Jobs - 20 123 job offers Testing\n1 040 Python'),{it:20123,qa:1040})
+  assert.throws(()=>counters('Access denied'))
 })
 
 import {prepare} from '../../history.mjs'
@@ -60,10 +60,10 @@ import {mkdtemp,writeFile,rm,readFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 test('reject absent counts but allow explicit zero',()=>{
-  const text='Oferty pracy w branży IT – 500 ofert pracy QA/Testing '
-  assert.throws(()=>counters('pracuj',text+'Security'))
-  assert.equal(counters('pracuj',text+'0').qa,0)
-  assert.throws(()=>counters('jj','500 job offers Testing Python 42'))
+  const text='500 job offers Testing '
+  assert.throws(()=>counters(text+'Security'))
+  assert.equal(counters(text+'0').qa,0)
+  assert.throws(()=>counters('500 job offers Testing Python 42'))
 })
 test('paired calendar windows exclude unrelated dates',async()=>{
   const d=sample()
@@ -71,7 +71,7 @@ test('paired calendar windows exclude unrelated dates',async()=>{
   d.samples=[365,90,30,7,0].map(days=>({...d.samples[days?0:1],date:new Date(end-days*86400000).toISOString().slice(0,10)}))
   const output=JSON.parse(await vm.runInNewContext(read('run.js')+';run(d)',{d}))
   for(const days of [365,90,30,7])assert.ok(output.notes.some(s=>s.startsWith(days+' dni')))
-  delete d.samples[2].jj
+  d.samples.splice(2,1)
   assert.ok(!analyse(d).notes.some(s=>s.startsWith('30 dni')))
 })
 test('repeat, concurrent refresh and failed collection preserve history',async t=>{

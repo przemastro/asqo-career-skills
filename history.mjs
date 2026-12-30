@@ -24,25 +24,28 @@ async function load(file){
 export async function prepare(file=historyFile,online=true,signal,get=collect,day=today()){
   const original=await load(file)
   const data=original===null?{samples:[]}:JSON.parse(original)
+  if(data.samples===undefined)data.samples=[]
+  const prior=data.samples.findLast(s=>s.jj)
   const last=data.samples.at(-1)
   if(last?.date>day)throw Error('Future date in history')
   let warning='',changed=false
-  if(online&&!(last?.date===day&&last.jj&&last.pracuj)){
+  if(online&&!(last?.date===day&&last.jj)){
     try{
       const row=await get(signal)
-      if(row.date!==day||!row.jj||!row.pracuj)throw Error('Incomplete collection')
+      if(row.date!==day||!row.jj)throw Error('Incomplete collection')
       if(last?.date===day)Object.assign(last,row)
       else data.samples.push(row)
       if(data.forecast)data.forecast=data.forecast.filter(x=>x.date>day)
       changed=true
     }catch(error){
       signal?.throwIfAborted()
-      if(!last)throw error
-      warning='Nie udało się odświeżyć obu portali. Raport z zapisanych danych z dnia '+last.date+'.'
+      if(!prior&&!data.archive?.length)throw error
+      warning='Nie udało się odświeżyć Just Join IT. Wyświetlono zapisane dane.'
     }
   }
-  if(!data.samples.length)throw Error('No observations')
-  return {data,warning,async commit(){
+  const samples=data.samples.filter(s=>s.jj).map(({date,jj})=>({date,jj}))
+  if(!samples.length&&!data.archive?.length)throw Error('No observations')
+  return {data:{samples,archive:data.archive,forecast:data.forecast,uniqueRatio:data.uniqueRatio},warning,async commit(){
     if(!changed)return
     await mkdir(dirname(file),{recursive:true,mode:0o700})
     const lock=file+'.lock'

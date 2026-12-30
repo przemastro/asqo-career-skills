@@ -1,22 +1,16 @@
 ---
 name: qa-it-report
-version: 0.2.0
-description: Compare QA and IT job counters across two portals on shared dates
+version: 0.3.0
+description: Compare Just Join IT Testing and IT counters and trends
 ---
 
-# QA and IT market report
+# Just Join IT report
 
-Run `node pilot.mjs qa-it-report` for the synthetic example. Output is JSON text. The local host renders four SVG charts and a short Polish comparison. The isolated skill has no external capabilities.
+Use dated samples in increasing YYYY-MM-DD order. Each jj object holds positive it and nonnegative qa counters for all locations and Testing. Optional ids or a verified unique count measure distinct listings. QA share uses the raw counts. The first positive QA sample anchors indices.
 
-- samples in increasing YYYY-MM-DD order. Each date has jj (Just Join IT all locations, Testing), pracuj (IT Pracuj.pl, QA/Testing) or both. Supply positive it and nonnegative qa counters together. Omit a missing board. Keep the scope fixed across runs.
-- Optional ids is one opaque listing ID per QA position. Repeated IDs count once within the portal. Alternatively pass a verified unique count. The public counter adapter supplies neither. No cross-board totals.
-- The first shared date with positive counts sets all four indices to 100. Notes compare the two latest common dates, independent of spacing. Shares use raw QA / IT.
-- Optional archive holds Just Join IT weekly readings {week:"YYYY-MM-1",qa:100} (week slots 1–5). Gaps are skipped. Optional uniqueRatio in (0,1] estimates distinct listings for the archive only.
-- Optional forecast holds explicit future Just Join scenarios {date,qa,unique} in chronological order. These projections never enter comparisons. The host drops expired scenarios on refresh. Keep a separate copy for backtesting.
+Optional archive contains week (YYYY-MM-1 through YYYY-MM-5) and qa. Omit missing weeks. An archive alone works with an empty samples array. Optional uniqueRatio estimates distinct listings. Optional forecast contains dated future qa and unique scenarios, excluded from historical comparisons. Compare only exact dates. One year does not establish seasonality.
 
-See the root README for offline rendering and the optional host collector.
-
-Compare exact paired dates at 7, 28, 30, 90, 91, 364 and 365 days. Missing dates stay missing. Do not infer seasonal effects from one year. Archive averages weight only available readings.
+The isolated worker has no capabilities. See README for the offline runner and optional host collector.
 
 ## Synthetic example
 
@@ -28,10 +22,6 @@ Compare exact paired dates at 7, 28, 30, 90, 91, 364 and 365 days. Missing dates
       "jj": {
         "it": 2000,
         "qa": 100
-      },
-      "pracuj": {
-        "it": 500,
-        "qa": 25
       }
     },
     {
@@ -39,10 +29,6 @@ Compare exact paired dates at 7, 28, 30, 90, 91, 364 and 365 days. Missing dates
       "jj": {
         "it": 2100,
         "qa": 90
-      },
-      "pracuj": {
-        "it": 510,
-        "qa": 24
       }
     }
   ]

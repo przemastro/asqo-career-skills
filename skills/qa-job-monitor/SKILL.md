@@ -1,17 +1,36 @@
-# qa-job-monitor
+---
+name: qa-job-monitor
+version: 0.1.0
+description: Count distinct QA listings across two samples
+---
 
-## Input
+# Count distinct QA listings across two samples
 
-QA job listings collected with the same filters for each period.
+Provide two dated samples with the same filter. Use opaque public job IDs. This pilot counts each ID once per sample, reports the change and rejects mismatched filters or dates in the wrong order.
 
-## Task
+## Local pilot
 
-Remove duplicate listings and check that the periods are comparable.
+Pass an anonymized JSON object and review the returned text. This pilot has no network, storage or device access. Use ISO dates in YYYY-MM-DD format.
 
-## Output
+```json
+{
+  "before": {
+    "date": "2026-01-05",
+    "filter": "QA PL",
+    "ids": [
+      "A"
+    ]
+  },
+  "after": {
+    "date": "2026-01-12",
+    "filter": "QA PL",
+    "ids": [
+      "A",
+      "B",
+      "B"
+    ]
+  }
+}
+```
 
-Report the number of listings, the trend and the date range.
-
-## Constraints
-
-Use only the supplied data. Take no external actions. Flag missing information and do not fill gaps with guesses.
+From the repository root, run `node pilot.mjs qa-job-monitor` with the example or append the path to a sanitized JSON file. Run `node --test skill.test.mjs` from the skill directory.

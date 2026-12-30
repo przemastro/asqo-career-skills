@@ -1,0 +1,68 @@
+{
+  "from": "2026-02-01",
+  "to": "2026-02-08",
+  "filter": "IT PL",
+  "known": [
+    "SQL",
+    "Playwright"
+  ],
+  "before": [
+    {
+      "id": "A",
+      "title": "Senior QA",
+      "company": "Company A",
+      "url": "https://example.org/jobs/a",
+      "skills": [
+        "SQL",
+        "Playwright"
+      ],
+      "min": 15000,
+      "max": 19000,
+      "currency": "PLN",
+      "period": "month",
+      "contract": "employment"
+    },
+    {
+      "id": "B",
+      "title": "QA Automation",
+      "company": "Company B",
+      "url": "https://example.org/jobs/b",
+      "skills": [
+        "Playwright",
+        "Java"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Developer"
+    }
+  ],
+  "after": [
+    {
+      "id": "A",
+      "title": "Senior QA",
+      "company": "Company A",
+      "url": "https://example.org/jobs/a",
+      "skills": [
+        "SQL",
+        "Playwright",
+        "Python"
+      ],
+      "min": 16000,
+      "max": 21000,
+      "currency": "PLN",
+      "period": "month",
+      "contract": "employment"
+    },
+    {
+      "id": "B",
+      "title": "QA Automation",
+      "company": "Company B",
+      "url": "https://example.org/jobs/b",
+      "skills": [
+        "Playwright",
+        "Java"
+      ]
+    }
+  ]
+}
